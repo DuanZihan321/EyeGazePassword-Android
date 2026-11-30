@@ -6,7 +6,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # 使用项目根目录下的 OpenCV Android SDK（把 opencv-4.x.x-android-sdk/sdk 复制成 opencv/）
-set(OpenCV_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../opencv/native/jni")
+set(OpenCV_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../sdk/native/jni")
 find_package(OpenCV REQUIRED)
 
 add_library(gaze SHARED

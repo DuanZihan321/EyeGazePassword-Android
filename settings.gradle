@@ -16,5 +16,6 @@ dependencyResolutionManagement {
 rootProject.name = "EyeGazePassword"
 
 include ':app'
+// OpenCV 的 CMake 配置要求 SDK 目录名必须是 sdk（内部按 sdk/native/3rdparty 找库）
 include ':opencv'
-project(':opencv').projectDir = new File(rootDir, 'opencv')
+project(':opencv').projectDir = new File(rootDir, 'sdk')

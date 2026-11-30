@@ -55,12 +55,12 @@ OpenCV-android-sdk/
     └── native/
 ```
 
-把整个 **`sdk` 文件夹**复制到本工程根目录，并改名为 **`opencv`**，最终结构：
+把整个 **`sdk` 文件夹**复制到本工程根目录，**保持目录名 `sdk` 不变**，最终结构：
 
 ```
 EyeGazePassword-Android/
 ├── app/
-├── opencv/           <- 就是 OpenCV 的 sdk 文件夹
+├── sdk/              <- 就是 OpenCV 的 sdk 文件夹
 │   ├── build.gradle
 │   ├── native/jni/OpenCVConfig.cmake
 │   └── ...
@@ -68,12 +68,15 @@ EyeGazePassword-Android/
 └── settings.gradle
 ```
 
+> Gradle 里仍然用 `:opencv` 这个模块名，但它的实际目录是 `sdk/`
+> （OpenCV 的 CMake 配置会按 `sdk/native/3rdparty` 找库，目录名不能改）。
+
 ### 3. 打开工程并同步
 
 用 Android Studio 打开 `EyeGazePassword-Android` 目录，等待 Gradle 同步。
 工程已经带了 Gradle 8.7 的 wrapper，第一次同步会下载 Gradle；如果网络下载失败，
 可以在 Android Studio 的 Gradle 设置里改用本机内置/已安装的 Gradle。
-如果 OpenCV 模块报 Gradle 错误（老版本 SDK 常见），打开 `opencv/build.gradle`，
+如果 OpenCV 模块报 Gradle 错误（老版本 SDK 常见），打开 `sdk/build.gradle`，
 在 `android {}` 里补上/修改：
 
 ```groovy
@@ -91,7 +94,7 @@ compileOptions {
 
 然后点 Android Studio 的 **Sync Now**。
 
-> 如果 `find_package(OpenCV)` 报找不到，确认 `opencv/native/jni/OpenCVConfig.cmake`
+> 如果 `find_package(OpenCV)` 报找不到，确认 `sdk/native/jni/OpenCVConfig.cmake`
 > 存在，并且 `app/src/main/cpp/CMakeLists.txt` 里的 `OpenCV_DIR` 路径指向它。
 
 ### 4. 连接 OPPO A58
