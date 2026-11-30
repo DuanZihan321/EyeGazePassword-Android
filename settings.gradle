@@ -1,5 +1,7 @@
 pluginManagement {
     repositories {
+        // GitHub runner 访问 Maven Central 容易被 429 限流，优先用 Google 的镜像
+        maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }
         google()
         mavenCentral()
         gradlePluginPortal()
@@ -8,6 +10,7 @@ pluginManagement {
 
 dependencyResolutionManagement {
     repositories {
+        maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }
         google()
         mavenCentral()
     }
