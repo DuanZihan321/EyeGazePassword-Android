@@ -7,6 +7,12 @@
 #include <fstream>
 #include <string>
 
+// C++17 的 static const 成员如果被 odr-use（例如传给 std::string 构造函数），
+// Clang/NDK 链接时需要类外定义；MSVC 有时能直接内联。
+const int PasswordGate::kLen;
+const int PasswordGate::kMaxFails;
+const int PasswordGate::kLockSeconds;
+
 bool PasswordGate::init(const std::string& filePath)
 {
     filePath_ = filePath;
